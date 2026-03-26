@@ -14,10 +14,9 @@ router.get('/', async (req, res) => {
   // This currently finds all notes in the database.
   // It should only find notes owned by the logged in user.
   try {
-    const notes = await Note.find({
-      
-      
-    });
+    console.log(req.user)
+    const notes = await Note.find({ user:req.user._id })
+                            // .populate('user')
     res.json(notes);
   } catch (err) {
     res.status(500).json(err);
@@ -41,12 +40,18 @@ router.post('/', async (req, res) => {
 // PUT /api/notes/:id - Update a note
 router.put('/:id', async (req, res) => {
   try {
+    const newDoc = req.body
+    newDoc.user = req.user._id
     // This needs an authorization check
-    const note = await Note.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const checkNote = await Note.findById(req.params.id)
+    
+    if(checkNote.user == req.user._id) {
+    const note = await Note.findByIdAndUpdate(req.params.id, newDoc, { new: true });
     if (!note) {
       return res.status(404).json({ message: 'No note found with this id!' });
     }
-    res.json(note);
+      return res.json(note); }
+      return res.status(404).json({ message: 'No note found with this id!' })
   } catch (err) {
     res.status(500).json(err);
   }
