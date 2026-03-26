@@ -1,7 +1,15 @@
+// any authenticated user can view, update, or delete any note, we don't want that
+
 import mongoose, { Schema } from "mongoose";
 
 // This is the model you will be modifying
 const noteSchema = new Schema({
+
+  user: {
+  type: Schema.Types.ObjectId,
+  ref: 'User',
+  required: true,
+  },
   title: {
     type: String,
     required: true,
