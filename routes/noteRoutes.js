@@ -32,42 +32,68 @@ router.post('/', async (req, res) => {
       user: req.user._id
     });
     res.status(201).json(note);
+    console.log("posted")
   } catch (err) {
     res.status(400).json(err);
   }
 });
  
-// PUT /api/notes/:id - Update a note
+// PUT /api/notes/:id - Update a note (:id note id this case)
 router.put('/:id', async (req, res) => {
+
   try {
+
     const newDoc = req.body
     newDoc.user = req.user._id
+
     // This needs an authorization check
     const checkNote = await Note.findById(req.params.id)
     
     if(checkNote.user == req.user._id) {
     const note = await Note.findByIdAndUpdate(req.params.id, newDoc, { new: true });
+
     if (!note) {
       return res.status(404).json({ message: 'No note found with this id!' });
     }
       return res.json(note); }
-      return res.status(404).json({ message: 'No note found with this id!' })
+      return res.status(403).json({ message: "This note can't be edited by you!" });
+
   } catch (err) {
+
     res.status(500).json(err);
+
   }
 });
  
-// DELETE /api/notes/:id - Delete a note
+// DELETE /api/notes/:id - Delete a note (:id note id this case)
 router.delete('/:id', async (req, res) => {
+
   try {
+    
+    const newDoc = req.body
+    newDoc.user = req.user._id
+    
     // This needs an authorization check
+    const checkNote = await Note.findById(req.params.id)
+
+    if(checkNote.user == req.user._id) {
     const note = await Note.findByIdAndDelete(req.params.id);
+
     if (!note) {
+
       return res.status(404).json({ message: 'No note found with this id!' });
+
     }
-    res.json({ message: 'Note deleted!' });
+
+    return res.json({ message: 'Note deleted!' });
+  }
+  return res.status(403).json({ message: "This note can't be deleted by you!" });
+
   } catch (err) {
+
     res.status(500).json(err);
+    console.log("deleted")
+
   }
 });
  
