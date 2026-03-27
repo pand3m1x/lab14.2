@@ -8,11 +8,11 @@ import { authMiddleware } from '../utils/auth.js'
 // Apply authMiddleware to all routes in this file
 router.use(authMiddleware);
  
-// GET /api/notes - Get all notes for the logged-in user
+// GET /api/notes - Get all notes for the logged-in user [x]
 // THIS IS THE ROUTE THAT CURRENTLY HAS THE FLAW
 router.get('/', async (req, res) => {
   // This currently finds all notes in the database.
-  // It should only find notes owned by the logged in user.
+  // It should only find notes owned by the logged in user. [x]
   try {
     console.log(req.user)
     const notes = await Note.find({ user:req.user._id })
@@ -23,7 +23,7 @@ router.get('/', async (req, res) => {
   }
 });
  
-// POST /api/notes - Create a new note
+// POST /api/notes - Create a new note [x]
 router.post('/', async (req, res) => {
   try {
     const note = await Note.create({
@@ -38,7 +38,7 @@ router.post('/', async (req, res) => {
   }
 });
  
-// PUT /api/notes/:id - Update a note (:id note id this case)
+// PUT /api/notes/:id - Update a note (:id note id this case) [x]
 router.put('/:id', async (req, res) => {
 
   try {
@@ -65,7 +65,7 @@ router.put('/:id', async (req, res) => {
   }
 });
  
-// DELETE /api/notes/:id - Delete a note (:id note id this case)
+// DELETE /api/notes/:id - Delete a note (:id note id this case) [x]
 router.delete('/:id', async (req, res) => {
 
   try {
